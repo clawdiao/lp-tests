@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP 2 — 3D Tilt Cards</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00F5D4;
+      --secondary: #7B2FBE;
+      --dark: #0A0A0F;
+      --surface: #15151F;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: white;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #888;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .card {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card:hover {
+      box-shadow: 0 30px 60px rgba(0, 245, 212, 0.3);
+    }
+    .card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px;
+      transform: translateZ(30px);
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #ccc;
+    }
+    .card-bg {
+      position: absolute;
+      inset: -20px;
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.1), rgba(123, 47, 190, 0.1));
+      border-radius: 20px;
+      transform: translateZ(-20px);
+      filter: blur(20px);
+    }
+  </style>
+</head>
+<body>
+  <h1>3D Tilt Cards</h1>
+  <p class="subtitle">Passe o mouse sobre os cartões para ver o efeito 3D interativo.</p>
+
+  <div class="cards-container">
+    <div class="card" data-tilt>
+      <div class="card-bg"></div>
+      <div class="card-content">
+        <h3>Card 1</h3>
+        <p>Profundidade e rotação baseada na posição do cursor.</p>
+      </div>
+    </div>
+
+    <div class="card" data-tilt>
+      <div class="card-bg"></div>
+      <div class="card-content">
+        <h3>Card 2</h3>
+        <p>Camadas separadas (fundo e conteúdo) para efeito parallax interno.</p>
+      </div>
+    </div>
+
+    <div class="card" data-tilt>
+      <div class="card-bg"></div>
+      <div class="card-content">
+        <h3>Card 3</h3>
+        <p>Transição suave com requestAnimationFrame (GPU).</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tilt effect
+    const cards = document.querySelectorAll('.card[data-tilt]');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>

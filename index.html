@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP Tests — Landing Pages Modernas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00F5D4;
+      --secondary: #7B2FBE;
+      --dark: #0A0A0F;
+      --surface: #15151F;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(0, 245, 212, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: white;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 245, 212, 0.2);
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #888;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 245, 212, 0.2);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">LP Tests</h1>
+  <p style="color: #888; margin-bottom: 40px; text-align: center;">5 Landing Pages Modernas — Escolha e veja os efeitos</p>
+
+  <div class="grid">
+    <a href="lp1.html" class="card">
+      <span class="badge">Parallax + Mesh</span>
+      <h2>LP 1 — Parallax</h2>
+      <p>Hero com parallax, mesh gradient flutuante, scroll reveal.</p>
+    </a>
+
+    <a href="lp2.html" class="card">
+      <span class="badge">3D Tilt Cards</span>
+      <h2>LP 2 — 3D Tilt</h2>
+      <p>Cards com efeito 3D ao passar o mouse, profundidade.</p>
+    </a>
+
+    <a href="lp3.html" class="card">
+      <span class="badge">Morphing Shapes</span>
+      <h2>LP 3 — Morphing</h2>
+      <p>Formas orgânicas em movimento, glassmorphism, blur.</p>
+    </a>
+
+    <a href="lp4.html" class="card">
+      <span class="badge">Particles + Magnetic</span>
+      <h2>LP 4 — Particles</h2>
+      <p>Sistema de partículas, botões magnéticos, interatividade.</p>
+    </a>
+
+    <a href="lp5.html" class="card">
+      <span class="badge">Video Background</span>
+      <h2>LP 5 — Video</h2>
+      <p>Background em vídeo, scroll animations, overlay neon.</p>
+    </a>
+  </div>
+
+  <footer style="margin-top: 60px; color: #666; font-size: 0.8rem;">
+    Clawdiao — Sistema de Testes de Landing Pages
+  </footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP 3 — Morphing Shapes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00F5D4;
+      --secondary: #7B2FBE;
+      --dark: #0A0A0F;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: white;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .morph-bg {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(0, 245, 212, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(123, 47, 190, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      filter: blur(60px);
+      animation: morph 20s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes morph {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(5%, 5%) rotate(180deg) scale(1.2); }
+      100% { transform: translate(-5%, -5%) rotate(360deg) scale(0.9); }
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 20px auto;
+      max-width: 800px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 245, 212, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="morph-bg"></div>
+
+  <div class="content">
+    <h1>Morphing Shapes</h1>
+    <p style="color: #888; max-width: 600px; margin: 0 auto;">
+      Formas orgânicas que se transformam suavemente + efeito glassmorphism.
+    </p>
+
+    <div class="glass-card">
+      <h2 style="color: var(--primary); margin-top: 0;">O que está incluído?</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li>✨ Animações CSS keyframes</li>
+        <li>🔮 Blur e transparência</li>
+        <li>🎨 Gradientes dinâmicos</li>
+        <li>⚡ 60fps com GPU acceleration</li>
+      </ul>
+      <a href="#" class="btn">Quero Agora</a>
+    </div>
+  </div>
+</body>
+</html>
